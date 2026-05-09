@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-white overflow-hidden;
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(0, 13, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 170, 255, 0.15);
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.05), inset 0 0 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-panel-bright {
+    background: rgba(0, 20, 40, 0.9);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.08), 0 0 80px rgba(0, 100, 255, 0.04);
+  }
+
+  .cyber-border {
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+  }
+
+  .severity-critical {
+    @apply text-red-400;
+    text-shadow: 0 0 10px #ff0040;
+  }
+
+  .severity-high {
+    color: #ff6600;
+    text-shadow: 0 0 10px #ff660066;
+  }
+
+  .severity-medium {
+    color: #ffaa00;
+    text-shadow: 0 0 10px #ffaa0066;
+  }
+
+  .severity-low {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff8866;
+  }
+
+  .severity-info {
+    color: #00aaff;
+  }
+
+  .btn-cyber {
+    @apply px-4 py-2 text-xs font-mono font-medium uppercase tracking-widest transition-all duration-200;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
+  }
+
+  .btn-cyber:hover {
+    background: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  }
+
+  .btn-cyber:active {
+    background: rgba(0, 212, 255, 0.3);
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.6), transparent);
+    animation: scanDown 3s linear infinite;
+  }
+
+  .text-glow-cyan {
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff88;
+  }
+
+  .text-glow-red {
+    color: #ff0040;
+    text-shadow: 0 0 10px #ff004088;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-mono font-medium rounded-sm;
+  }
+
+  .badge-critical {
+    @apply badge;
+    background: rgba(255, 0, 64, 0.15);
+    border: 1px solid rgba(255, 0, 64, 0.5);
+    color: #ff4d6d;
+  }
+
+  .badge-high {
+    @apply badge;
+    background: rgba(255, 102, 0, 0.15);
+    border: 1px solid rgba(255, 102, 0, 0.5);
+    color: #ff8533;
+  }
+
+  .badge-medium {
+    @apply badge;
+    background: rgba(255, 170, 0, 0.15);
+    border: 1px solid rgba(255, 170, 0, 0.5);
+    color: #ffbb33;
+  }
+
+  .badge-low {
+    @apply badge;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.4);
+    color: #33ff99;
+  }
+
+  .badge-info {
+    @apply badge;
+    background: rgba(0, 170, 255, 0.1);
+    border: 1px solid rgba(0, 170, 255, 0.4);
+    color: #33bbff;
+  }
+}
+
+@keyframes scanDown {
+  0% { top: -2px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 64, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.8), 0 0 40px rgba(255, 0, 64, 0.4); }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.dot-1 { animation: typing 1.4s infinite 0s; }
+.dot-2 { animation: typing 1.4s infinite 0.2s; }
+.dot-3 { animation: typing 1.4s infinite 0.4s; }
+
+.msg-in { animation: fadeInUp 0.3s ease-out; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 3px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.2); border-radius: 2px; }
+
+.corner-tl::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  border-top: 1px solid #00d4ff;
+  border-left: 1px solid #00d4ff;
+}
+.corner-tr::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 12px; height: 12px;
+  border-top: 1px solid #00d4ff;
+  border-right: 1px solid #00d4ff;
+}
